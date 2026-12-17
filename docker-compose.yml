@@ -1,0 +1,33 @@
+x-app: &app
+  build: .
+  environment:
+    DB_DATABASE: /data/database.sqlite
+    REDIS_HOST: redis
+    LOG_CHANNEL: stderr
+  volumes: ["dbdata:/data"]
+
+services:
+  app:
+    <<: *app
+    command: sh -c "rm -f /data/.ready && touch /data/database.sqlite && php artisan migrate --force && touch /data/.ready && exec php artisan serve --host=0.0.0.0 --port=8000"
+    ports: ["8000:8000"]
+    depends_on: [redis]
+    healthcheck:
+      test: ["CMD", "test", "-f", "/data/.ready"]
+      interval: 2s
+      retries: 30
+  horizon:
+    <<: *app
+    command: php artisan horizon
+    depends_on:
+      app: { condition: service_healthy }
+  scheduler:
+    <<: *app
+    command: php artisan schedule:work
+    depends_on:
+      app: { condition: service_healthy }
+  redis:
+    image: redis:7-alpine
+
+volumes:
+  dbdata:
