@@ -1,0 +1,25 @@
+
+   PASS  Tests\Feature\ProfileRefreshTest
+  ✓ both formats are accepted                                            0.13s  
+  ✓ failure keeps last valid data with data set "missing likes"          0.01s  
+  ✓ failure keeps last valid data with data set "negative"               0.01s  
+  ✓ failure keeps last valid data with data set "non-numeric"            0.01s  
+  ✓ failure keeps last valid data with data set "boolean"                0.01s  
+  ✓ failure keeps last valid data with data set "missing revision"       0.01s  
+  ✓ failure keeps last valid data with data set "malformed body"         0.01s  
+  ✓ failure keeps last valid data with data set "empty 500"              0.01s  
+  ✓ failure keeps last valid data with data set #0                       0.01s  
+  ✓ failure keeps last valid data with data set "timeout"                0.01s  
+  ✓ explicit zero is valid                                               0.01s  
+  ✓ older response arriving last is ignored                              0.01s  
+  ✓ unchanged profile counts as refreshed                                0.01s  
+  ✓ replaying a job after its write changes nothing                      0.01s  
+  ✓ 429 releases and cools down the whole account                        0.01s  
+  ✓ permanent and exhausted jobs fail instead of completing              0.01s  
+  ✓ pending work is not scheduled twice                                  0.01s  
+  ✓ cadence boundary                                                     0.01s  
+  ✓ live user object is mapped                                           0.01s  
+
+  Tests:    19 passed (68 assertions)
+  Duration: 0.34s
+
