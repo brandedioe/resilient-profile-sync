@@ -1,0 +1,78 @@
+
+   FAIL  Tests\Reproduction\BrokenHandlerTest
+  ⨯ old handler with data set "new nested format"                        0.12s  
+  ⨯ old handler with data set " h t t p 500, empty body"                 0.01s  
+  ⨯ old handler with data set " h t t p 429, no body"                    0.01s  
+  ⨯ old handler with data set "older revision arriving last"             0.01s  
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Reproduction\BrokenHandlerTest > old handler with data set…    
+  Failed asserting that 0 is identical to 121000.
+
+  at tests/Reproduction/BrokenHandlerTest.php:31
+     27▕     public function test_old_handler(?array $payload, int $expected): void
+     28▕     {
+     29▕         $p = Profile::create(['username' => 'samplecreator', 'likes' => 121000, 'revision' => 11]);
+     30▕         app(BrokenProfileRefreshHandler::class)->handle($p, $payload);
+  ➜  31▕         $this->assertSame($expected, $p->fresh()->likes);
+     32▕         $this->assertNull($p->fresh()->last_successful_refresh_at, 'bad or late response counted as a refresh');
+     33▕     }
+     34▕ }
+     35▕
+
+  1   tests/Reproduction/BrokenHandlerTest.php:31
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Reproduction\BrokenHandlerTest > old handler with data set…    
+  Failed asserting that 0 is identical to 121000.
+
+  at tests/Reproduction/BrokenHandlerTest.php:31
+     27▕     public function test_old_handler(?array $payload, int $expected): void
+     28▕     {
+     29▕         $p = Profile::create(['username' => 'samplecreator', 'likes' => 121000, 'revision' => 11]);
+     30▕         app(BrokenProfileRefreshHandler::class)->handle($p, $payload);
+  ➜  31▕         $this->assertSame($expected, $p->fresh()->likes);
+     32▕         $this->assertNull($p->fresh()->last_successful_refresh_at, 'bad or late response counted as a refresh');
+     33▕     }
+     34▕ }
+     35▕
+
+  1   tests/Reproduction/BrokenHandlerTest.php:31
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Reproduction\BrokenHandlerTest > old handler with data set…    
+  Failed asserting that 0 is identical to 121000.
+
+  at tests/Reproduction/BrokenHandlerTest.php:31
+     27▕     public function test_old_handler(?array $payload, int $expected): void
+     28▕     {
+     29▕         $p = Profile::create(['username' => 'samplecreator', 'likes' => 121000, 'revision' => 11]);
+     30▕         app(BrokenProfileRefreshHandler::class)->handle($p, $payload);
+  ➜  31▕         $this->assertSame($expected, $p->fresh()->likes);
+     32▕         $this->assertNull($p->fresh()->last_successful_refresh_at, 'bad or late response counted as a refresh');
+     33▕     }
+     34▕ }
+     35▕
+
+  1   tests/Reproduction/BrokenHandlerTest.php:31
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Reproduction\BrokenHandlerTest > old handler with data set…    
+  Failed asserting that 120000 is identical to 121000.
+
+  at tests/Reproduction/BrokenHandlerTest.php:31
+     27▕     public function test_old_handler(?array $payload, int $expected): void
+     28▕     {
+     29▕         $p = Profile::create(['username' => 'samplecreator', 'likes' => 121000, 'revision' => 11]);
+     30▕         app(BrokenProfileRefreshHandler::class)->handle($p, $payload);
+  ➜  31▕         $this->assertSame($expected, $p->fresh()->likes);
+     32▕         $this->assertNull($p->fresh()->last_successful_refresh_at, 'bad or late response counted as a refresh');
+     33▕     }
+     34▕ }
+     35▕
+
+  1   tests/Reproduction/BrokenHandlerTest.php:31
+
+
+  Tests:    4 failed (4 assertions)
+  Duration: 0.20s
+
