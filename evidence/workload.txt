@@ -1,0 +1,16 @@
++---------------------------+--------+-------+
+| Metric                    | Before | After |
++---------------------------+--------+-------+
+| Correct refreshes (of 16) | 0      | 16    |
+| Account B correct (of 4)  | 0      | 4     |
+| Upstream attempts         | 16     | 18    |
+| Attempts per success      | n/a    | 1.13  |
+| Stored likes wiped to 0   | 16     | 0     |
+| Oldest waiting job, A     | 1.3s   | 0.4s  |
+| Oldest waiting job, B     | 1.7s   | 0.8s  |
+| All B jobs finished after | 1.9s   | 1.0s  |
+| All A jobs finished after | 1.5s   | 9.1s  |
+| Unfinished jobs           | 0      | 0     |
++---------------------------+--------+-------+
+Both phases: 12 jobs for account A then 4 for B, 2 workers, 0.2s upstream latency,
+A fails for 6s (429; one profile gets an empty 500).
